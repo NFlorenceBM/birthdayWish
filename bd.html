@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Tay</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255, 80, 120, 0.14), transparent 30%),
+        radial-gradient(circle at bottom, rgba(255, 0, 60, 0.12), transparent 28%),
+        linear-gradient(180deg, #120018, #1a0628, #090014);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      color: #ffe6f1;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 950px;
+      background: rgba(18, 4, 28, 0.82);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: 0 0 25px rgba(255, 44, 90, 0.22), 0 0 60px rgba(113, 38, 140, 0.18);
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 24px;
+      animation: floaty 5s ease-in-out infinite;
+      opacity: 0.9;
+      text-shadow: 0 0 12px rgba(255, 93, 134, 0.5);
+    }
+
+    .s1 { top: 16px; left: 24px; }
+    .s2 { top: 40px; right: 50px; animation-delay: 1s; }
+    .s3 { bottom: 70px; left: 70px; animation-delay: 2s; }
+    .s4 { bottom: 25px; right: 25px; animation-delay: 1.5s; }
+    .s5 { top: 90px; left: 50%; transform: translateX(-50%); animation-delay: 0.5s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: #ff7aa8;
+      margin-bottom: 10px;
+      text-shadow: 0 0 12px rgba(255, 67, 121, 0.65), 0 0 24px rgba(255, 67, 121, 0.35);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      margin-bottom: 22px;
+      color: #f8cfe0;
+    }
+
+    .big-heart {
+      font-size: clamp(4rem, 10vw, 7rem);
+      line-height: 1;
+      margin: 10px 0 16px;
+      animation: pulse 1.4s infinite;
+      display: inline-block;
+      filter: drop-shadow(0 0 14px rgba(255, 67, 121, 0.55));
+    }
+
+    .sticker-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 1.8rem;
+    }
+
+    .sticker {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 14px;
+      border-radius: 18px;
+      box-shadow: 0 0 16px rgba(255, 72, 128, 0.12);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .section {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      margin: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: linear-gradient(90deg, #ff4f8b, #ff8fab);
+      color: white;
+      box-shadow: 0 0 18px rgba(255, 79, 139, 0.28);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 26px rgba(255, 79, 139, 0.45);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fun-box {
+      margin-top: 18px;
+      font-size: 1.12rem;
+      min-height: 34px;
+      color: #ffd5e4;
+      line-height: 1.5;
+    }
+
+    .bouquet-wrap {
+      margin-top: 24px;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bouquet-img {
+      width: min(100%, 440px);
+      border-radius: 24px;
+      box-shadow: 0 0 25px rgba(255, 69, 125, 0.28), 0 18px 40px rgba(0, 0, 0, 0.35);
+      border: 5px solid rgba(255,255,255,0.9);
+    }
+
+    .final-note {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      color: #ffe2ed;
+      line-height: 1.7;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tiny {
+      margin-top: 14px;
+      font-size: 0.95rem;
+      color: #dca8bc;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 16px;
+      opacity: 0.85;
+      animation: fall linear forwards;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(600deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="sparkle s1">✨</div>
+    <div class="sparkle s2">🕯️</div>
+    <div class="sparkle s3">🏸</div>
+    <div class="sparkle s4">🚲</div>
+    <div class="sparkle s5">🌸</div>
+
+    <h1>Happy Birthday Tay</h1>
+    <p class="subtitle">A tiny birthday portal with mystery, chaos, friendship, and suspiciously cute energy 📺✨</p>
+    <div class="big-heart">💗</div>
+
+    <div class="sticker-row">
+      <div class="sticker">📺 Stranger Things vibes</div>
+      <div class="sticker">🏸 badminton mode</div>
+      <div class="sticker">🚲 bicycle adventures</div>
+    </div>
+
+    <div class="section">
+      <h2>Birthday Mission: The Upside Down Surprise</h2>
+      <p class="subtitle">Click the buttons step by step to unlock a top-secret birthday surprise. No spoilers allowed. 👀</p>
+
+      <div id="step1">
+        <button class="btn" onclick="goStep2()">1. Enter the birthday dimension 📺</button>
+      </div>
+
+      <div id="step2" class="hidden">
+        <button class="btn" onclick="showFunny('Access granted. Tay has entered the VIP birthday dimension. Main character energy only. 👑✨')">2. Open the mystery gate 🚪</button>
+      </div>
+
+      <div id="step3" class="hidden">
+        <button class="btn" onclick="showFunny('Scanning for iconic friendship levels... wow. Illegal amount of slay detected. 💅⚡')">3. Run the friendship scanner ⚡</button>
+      </div>
+
+      <div id="step4" class="hidden">
+        <button class="btn" onclick="showFunny('Emergency alert: too much birthday power detected. Recommend cake, gifts, badminton, bicycle ride, and dramatic soundtrack immediately. 🎂🏸🚲')">4. Ignore the warning siren 🚨</button>
+      </div>
+
+      <div id="step5" class="hidden">
+        <button class="btn" onclick="revealBouquet()">5. Unlock the final surprise 🎀</button>
+      </div>
+
+      <div id="funText" class="fun-box"></div>
+
+      <div id="bouquetSection" class="bouquet-wrap hidden">
+        <img
+          class="bouquet-img"
+          src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80"
+          alt="Aesthetic bouquet of flowers"
+        />
+        <div class="final-note">
+          Happy birthday to my sister by heart. You deserve every best thing in the world — especially a friend like me haha 😌💅<br>
+          Hope we reunite as soon as possible, travel the world together, and make awesome memories again just like our childhood days. 💖🌍✨
+        </div>
+        <div class="tiny">Certified by friendship, chaos, and birthday magic 📺🎂</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goStep2() {
+      document.getElementById('funText').innerText = 'The birthday portal is opening... something cute and dramatic is on the way. 🥹✨';
+      document.getElementById('step2').classList.remove('hidden');
+      document.getElementById('step1').classList.add('hidden');
+      makeConfetti();
+    }
+
+    let currentStep = 2;
+
+    function showFunny(text) {
+      document.getElementById('funText').innerText = text;
+
+      if (currentStep === 2) {
+        document.getElementById('step3').classList.remove('hidden');
+        document.getElementById('step2').classList.add('hidden');
+      } else if (currentStep === 3) {
+        document.getElementById('step4').classList.remove('hidden');
+        document.getElementById('step3').classList.add('hidden');
+      } else if (currentStep === 4) {
+        document.getElementById('step5').classList.remove('hidden');
+        document.getElementById('step4').classList.add('hidden');
+      }
+
+      currentStep++;
+      makeConfetti();
+    }
+
+    function revealBouquet() {
+      document.getElementById('funText').innerText = 'Secret surprise unlocked successfully. This is what happens when friendship is elite. 🎀💐';
+      document.getElementById('step5').classList.add('hidden');
+      document.getElementById('bouquetSection').classList.remove('hidden');
+      makeConfetti(45);
+    }
+
+    function makeConfetti(amount = 20) {
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        piece.style.background = ['#f8b6cc', '#ffd166', '#cdb4db', '#bde0fe', '#ffafcc'][Math.floor(Math.random() * 5)];
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 4500);
+      }
+    }
+  </script>
+</body>
+</html>
